@@ -128,13 +128,8 @@ function mergeSortedArrs(arr1: number[], arr2: number[]): number[] {
     // Add the smaller number to the merged array
     mergedArr.push(minNum);
 
-    // Whichever number was smaller, we add one to that array's index each iteration
-    if (currentArr1Elem <= currentArr2Elem) {
-      arr1Idx += 1;
-    }
-    if (currentArr2Elem < currentArr1Elem) {
-      arr2Idx += 1;
-    }
+    // Whichever number was smaller, we add one to that array's index each iteration. If the numbers are the same, we just add one to the first array's index.
+    currentArr1Elem <= currentArr2Elem ? (arr1Idx += 1) : (arr2Idx += 1);
   }
 
   return mergedArr;
