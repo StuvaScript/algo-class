@@ -1,6 +1,11 @@
 /*
  Fill in the appendToHead() function that takes in a node and adds it to the start of the list
 (note: the order you move the pointers around matters. Head should only move to a node once that node is connected to the rest of the list, or else you will lose the list!)
+
+Add two new functions to last week’s file:
+printList() that prints every item in the list from the head to the tail
+iterateListWithTwoPointers() that uses two pointers ‘curr’ and ‘prev’ and brings those two pointers through every item in the list
+
 */
 
 /* Node Implementation, to be used in the linked list */
@@ -42,6 +47,13 @@ class LinkedList {
   printList() {
     // your work here
     // create a curr pointer, iterate through list and print out the value at each node
+
+    let curr = this.head;
+
+    while (curr) {
+      console.log(curr.value);
+      curr = curr.next;
+    }
   }
 
   /*
@@ -62,7 +74,14 @@ class LinkedList {
     // create a node whose value is `value`
     // add it to the head of the list
     /* (note: the order you move the pointers around matters. Head should only move to a node once that node is connected to the rest of the list, or else you will lose the list!)*/
-    this.head = new LinkListNode(value, this.head);
+
+    const newNode = new LinkListNode(value);
+    newNode.next = this.head;
+    this.head = newNode;
+
+    //* Below is the concise way to write the lines above
+    // this.head = new LinkListNode(value, this.head);
+
     this.size += 1;
   }
 
@@ -76,6 +95,11 @@ n is the index after which the new node should be added */
     // add it after the Nth-index node
     /* (note: the order you move the pointers around matters. Head should only move to a node once that node is connected to the rest of the list, or else you will lose the list!)*/
   }
+
+  // iterateListWithTwoPointers() that uses two pointers ‘curr’ and ‘prev’ and brings those two pointers through every item in the list
+  iterateListWithTwoPointers() {
+    if (!this.head) return;
+  }
 }
 
 const linkedlist = new LinkedList();
@@ -85,4 +109,5 @@ console.log(linkedlist); // should be empty
 linkedlist.appendToHead(15); // becomes Head node (and Tail node)
 linkedlist.appendToHead(9); // becomes new Head node; 15 is still Tail
 linkedlist.appendToHead(26); // becomes new Head node; 15 is still Tail
-console.log(linkedlist); // should be 26-9-15
+linkedlist.printList(); // should be 26-9-15
+linkedlist.iterateListWithTwoPointers();
