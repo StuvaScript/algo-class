@@ -98,7 +98,14 @@ n is the index after which the new node should be added */
 
   // iterateListWithTwoPointers() that uses two pointers ‘curr’ and ‘prev’ and brings those two pointers through every item in the list
   iterateListWithTwoPointers() {
-    if (!this.head) return;
+    let prev: LinkListNode | null = null;
+    let curr = this.head;
+
+    while (curr) {
+      console.log("prev:", prev ? prev.value : null, "curr:", curr.value);
+      prev = curr;
+      curr = curr.next;
+    }
   }
 }
 
