@@ -107,6 +107,36 @@ n is the index after which the new node should be added */
       curr = curr.next;
     }
   }
+
+  /*
+  Given a list, if that list has a node with the value of 1, add a node with the value of 50 before that node. If it does not have a node with the value of 1, do nothing.
+  */
+  addNodeBefore(target: number, addedNode: number) {
+    if (!this.head) return;
+
+    // If the first node is the target, you must move the HEAD
+    if (this.head.value === target) {
+      const newNode = new LinkListNode(addedNode, this.head);
+      this.head = newNode;
+      this.size += 1;
+      return;
+    }
+
+    let prev: LinkListNode | null = this.head;
+    let curr = this.head.next;
+
+    while (curr) {
+      if (curr.value === target) {
+        const newNode = new LinkListNode(addedNode, curr);
+        prev.next = newNode;
+        this.size += 1;
+        return;
+      }
+
+      prev = curr;
+      curr = curr.next;
+    }
+  }
 }
 
 const linkedlist = new LinkedList();
@@ -114,7 +144,13 @@ console.log(linkedlist); // should be empty
 
 // Making a new Head node every time (adding to beginning of list):
 linkedlist.appendToHead(15); // becomes Head node (and Tail node)
+linkedlist.appendToHead(10); // becomes new Head node; 15 is still Tail
 linkedlist.appendToHead(9); // becomes new Head node; 15 is still Tail
+linkedlist.appendToHead(1); // becomes new Head node; 15 is still Tail
 linkedlist.appendToHead(26); // becomes new Head node; 15 is still Tail
-linkedlist.printList(); // should be 26-9-15
+linkedlist.printList(); // should be 26-1-9-10-15
 linkedlist.iterateListWithTwoPointers();
+linkedlist.addNodeBefore(1, 50);
+linkedlist.addNodeBefore(10, 99);
+linkedlist.addNodeBefore(26, 44);
+linkedlist.printList(); // should be 44-26-50-1-9-99-10-15
