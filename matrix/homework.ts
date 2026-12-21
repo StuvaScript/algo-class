@@ -83,7 +83,7 @@ function createMatrix(numOfCols: number, char1: string, char2: string): void {
         continue;
       }
       //   To print our string characters, we need to check if number - outer loop iterator is greater than inner iterator.
-      // If true, print 2nd string character. Else print 1st string character.
+      // If true, print 1st string character. Else print 2nd string character.
       const diff = numOfCols - row;
       matrix += diff > col ? char1 : char2;
     }
