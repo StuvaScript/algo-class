@@ -343,12 +343,6 @@ function printAllMatrixEdges(matrix: (string | number)[][]): void {
 // printAllMatrixEdges(matrix5);
 // printAllMatrixEdges(matrix6);
 
-/*
-Create a reuseable function to check all edge cases. 
-It will return false or certain keywords depending on what's needed.
-Put edge case checker at the beginning of each function.
-*/
-
 function getRowAndColCount(matrix: (string | number)[][]) {
   // Get the matrix.length for row count and matrix[0].length for column count
   return { rowCount: matrix?.length, colCount: matrix[0]?.length };
